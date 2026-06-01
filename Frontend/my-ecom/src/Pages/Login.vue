@@ -30,8 +30,8 @@
           <div>
             <label class="block text-sm font-medium text-gray-700">Email</label>
             <input
-              v-model="email"
-              type="email"
+              v-model="name"
+              type="text"
               placeholder="you@example.com"
               class="mt-1 w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
@@ -72,24 +72,30 @@
 import api from "../services/api.js";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
+import { jwtDecode } from "jwt-decode";
+
+
 
 const router = useRouter();
 
-const email = ref("");
+const name = ref("");
 const password = ref("");
 
 const login = async () => {
   try {
     const response = await api.post(
-      "http://localhost:8080/user-service/users/login",
+      "http://localhost:8080/identity-service/auth/token",
       {
-        email: email.value,
+        username: name.value,
         password: password.value,
       }
     );
-    console.log("here is the response",response);
-    localStorage.setItem("token", response.data.token);
-    localStorage.setItem("userId" , response.data.userId);
+    console.log("here is the response",response.data);
+    const token = response.data;
+    const decoded = jwtDecode(token);
+    const userId = decoded.sub;
+    localStorage.setItem("token", token);
+    localStorage.setItem("userId", userId);
     alert("Login successful!");
     router.push("/dashboard");
   } catch (err) {

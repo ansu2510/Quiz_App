@@ -43,9 +43,7 @@ public class OrderService {
         for (OrderItem item : order.getItems()) {
             updates.add(Map.of( "id", item.getProductId().intValue(), "quantity", item.getQuantity()));
         }
-
         productInterface.stockupdate(updates);
-
         order.setOrderDate(LocalDateTime.now());
         order.setStatus("PENDING");
         return orderRepository.save(order);

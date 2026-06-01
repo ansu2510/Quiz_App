@@ -134,12 +134,11 @@ const password = ref("");
 const register = async () => {
   try {
     const response = await api.post(
-      "http://localhost:8080/user-service/users/signup",
+      "http://localhost:8080/identity-service/auth/register",
       {
         name: username.value,
         email: email.value,
         password: password.value,
-        role: "CUSTOMER",
       }
     );
 
